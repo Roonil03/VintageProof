@@ -18,7 +18,7 @@ Differences are revised minus real-time error. A negative difference means the r
 | Bridge regression | 0.803 | 0.779 | −0.025 [−0.150, +0.090] | 1.072 | 1.049 | −0.023 [−0.247, +0.184] |
 | Dynamic factor | 0.882 | 0.840 | −0.042 [−0.080, −0.004] | 1.187 | 1.123 | −0.065 [−0.130, +0.004] |
 
-The factor model's RMSE interval includes zero even though its MAE interval lies below zero. The AR control uses only lagged initial GDP estimates, which explains its exact match. With the conservative month-end snapshot rule, real consumption contributes lagged history but has no current-quarter month available at any of these 24 cutoffs. These estimates apply to this pre-pandemic panel, cutoff and vintage policy. [Quarterly signed errors and paired losses](../study/claim.json)
+The factor model's RMSE interval includes zero even though its MAE interval lies below zero. The AR control uses only lagged initial GDP estimates, which explains its exact match. With the conservative month-end snapshot rule, real consumption contributes lagged history but has no current-quarter month available at any of these 24 cutoffs. These estimates apply to this pre-pandemic panel, cutoff and vintage policy. [Forecasts and first releases for all 24 quarters](quarters.md)
 
 ## Trace one forecast
 
@@ -43,6 +43,8 @@ Run these commands from the repository root after installing the pinned model de
 | Offline replay | `python scripts/replay_demo.py` | Independently fits and audits the synthetic panel twice and compares manifests |
 | Fault injection | `python -m benchmarks.seeded_faults` | 24 of 24 faults detected, zero false positives on three clean cases. [Individual explanations](seeded-fault-results.json) |
 | As-of joins | `python -m benchmarks.asof_join` | 15 repeats on an Intel i9-11900H, Windows 11 and Python 3.12.14. Join-only p50/p95 was 3.77/4.90 ms for 10,000 rows and 44.87/61.50 ms for 100,000. [Build time, memory and output hashes](asof-join-results.json) |
+
+The Windows clean checkout rebuilt the locked panel from cached workbook bytes. All seven public bundle hashes matched the first run. The independent offline demo replay produced canonical manifest `04cfd6f368381c38a7a7a57d9d5fb056dc99fc5eede24fe59086700816aaf0c8`. Both as-of join output hashes and every detection in the fault report also matched on replay.
 
 ## Résumé bullet
 
