@@ -8,3 +8,10 @@ build/
 runs/
 data/local/
 *.egg-info/
+tests/
+benchmarks/
+vintageproof/study_fixture.py
+scripts/replay_demo.py
+docs/asof-join-results.json
+docs/seeded-fault-results.json
+demo-bundle/
