@@ -8,8 +8,10 @@ python -m pip install -r requirements-model.txt
 
 ## Run a different panel
 
+Store your panel and configuration under `data/local/`, and use a new output directory under `runs/`. Both directories are gitignored. Run from the repository root.
+
 ```sh
-python -m vintageproof.study run --panel observations.json --config design.json --output study-bundle
+python -m vintageproof.study run --panel data/local/observations.json --config data/local/design.json --output runs/custom-panel
 ```
 
 Provide a JSON array of versioned observation rows in the [ledger schema](ledger.md). Use month-start periods for monthly series and quarter-start periods for the quarterly target. Provide one independently sourced first-release value per target quarter. Headline US GDP values are the first published real GDP growth rate in annualized quarterly percentage points, conventionally `100 * ((GDP[t] / GDP[t-1])**4 - 1)` using the levels in that same release if calculating the rate from levels. The public-data extract uses the published rate.
