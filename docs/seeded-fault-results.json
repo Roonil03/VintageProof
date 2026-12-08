@@ -1,0 +1,190 @@
+{
+  "fault_count": 24,
+  "faults_detected": 24,
+  "clean_count": 3,
+  "clean_false_positives": 0,
+  "clean": [
+    {
+      "case": "base",
+      "errors": []
+    },
+    {
+      "case": "reversed_input",
+      "errors": []
+    },
+    {
+      "case": "equivalent_offset",
+      "errors": []
+    }
+  ],
+  "seeded": [
+    {
+      "category": "future_feature",
+      "detected": true,
+      "errors": [
+        "forecast=2020-04-01 path=realtime role=feature series=EMP period=2020-01-01 selected_vintage=2020-12-01T13:00:00-05:00 permitted_cutoff=2020-05-15T12:00:00-04:00: expected vintage 2020-01-10"
+      ]
+    },
+    {
+      "category": "date_only_same_day",
+      "detected": true,
+      "errors": [
+        "forecast=2020-04-01 path=realtime role=feature series=RATE period=2020-01-01 selected_vintage=2020-05-15 permitted_cutoff=2020-05-15T12:00:00-04:00: expected vintage 2020-01-10"
+      ]
+    },
+    {
+      "category": "future_feature",
+      "detected": true,
+      "errors": [
+        "forecast=2020-04-01 path=realtime role=feature series=EMP period=2020-02-01 selected_vintage=2020-12-01T13:00:00-05:00 permitted_cutoff=2020-05-15T12:00:00-04:00: expected vintage 2020-02-10"
+      ]
+    },
+    {
+      "category": "date_only_same_day",
+      "detected": true,
+      "errors": [
+        "forecast=2020-04-01 path=realtime role=feature series=RATE period=2020-02-01 selected_vintage=2020-05-15 permitted_cutoff=2020-05-15T12:00:00-04:00: expected vintage 2020-02-10"
+      ]
+    },
+    {
+      "category": "future_feature",
+      "detected": true,
+      "errors": [
+        "forecast=2020-04-01 path=realtime role=feature series=EMP period=2020-03-01 selected_vintage=2020-12-01T13:00:00-05:00 permitted_cutoff=2020-05-15T12:00:00-04:00: expected vintage 2020-03-10"
+      ]
+    },
+    {
+      "category": "date_only_same_day",
+      "detected": true,
+      "errors": [
+        "forecast=2020-04-01 path=realtime role=feature series=RATE period=2020-03-01 selected_vintage=2020-05-15 permitted_cutoff=2020-05-15T12:00:00-04:00: expected vintage 2020-03-10"
+      ]
+    },
+    {
+      "category": "future_feature",
+      "detected": true,
+      "errors": [
+        "forecast=2020-07-01 path=realtime role=feature series=EMP period=2020-01-01 selected_vintage=2020-12-01T13:00:00-05:00 permitted_cutoff=2020-08-15T12:00:00-04:00: expected vintage 2020-05-15"
+      ]
+    },
+    {
+      "category": "date_only_same_day",
+      "detected": true,
+      "errors": [
+        "forecast=2020-07-01 path=realtime role=feature series=RATE period=2020-01-01 selected_vintage=2020-08-15 permitted_cutoff=2020-08-15T12:00:00-04:00: expected vintage 2020-05-15"
+      ]
+    },
+    {
+      "category": "future_feature",
+      "detected": true,
+      "errors": [
+        "forecast=2020-07-01 path=realtime role=feature series=EMP period=2020-02-01 selected_vintage=2020-12-01T13:00:00-05:00 permitted_cutoff=2020-08-15T12:00:00-04:00: expected vintage 2020-05-15"
+      ]
+    },
+    {
+      "category": "date_only_same_day",
+      "detected": true,
+      "errors": [
+        "forecast=2020-07-01 path=realtime role=feature series=RATE period=2020-02-01 selected_vintage=2020-08-15 permitted_cutoff=2020-08-15T12:00:00-04:00: expected vintage 2020-05-15"
+      ]
+    },
+    {
+      "category": "future_feature",
+      "detected": true,
+      "errors": [
+        "forecast=2020-07-01 path=realtime role=feature series=EMP period=2020-03-01 selected_vintage=2020-12-01T13:00:00-05:00 permitted_cutoff=2020-08-15T12:00:00-04:00: expected vintage 2020-05-15"
+      ]
+    },
+    {
+      "category": "date_only_same_day",
+      "detected": true,
+      "errors": [
+        "forecast=2020-07-01 path=realtime role=feature series=RATE period=2020-03-01 selected_vintage=2020-08-15 permitted_cutoff=2020-08-15T12:00:00-04:00: expected vintage 2020-05-15"
+      ]
+    },
+    {
+      "category": "unavailable_training_label",
+      "detected": true,
+      "errors": [
+        "forecast=2020-04-01 path=realtime role=training_label series=GDP_ADV period=2020-01-01 selected_vintage=2020-05-15T13:00:00-04:00 permitted_cutoff=2020-05-15T12:00:00-04:00: expected vintage None"
+      ]
+    },
+    {
+      "category": "unavailable_training_label",
+      "detected": true,
+      "errors": [
+        "forecast=2020-07-01 path=realtime role=training_label series=GDP_ADV period=2020-04-01 selected_vintage=2020-08-15 permitted_cutoff=2020-08-15T12:00:00-04:00: expected vintage None"
+      ]
+    },
+    {
+      "category": "unavailable_training_label",
+      "detected": true,
+      "errors": [
+        "forecast=2020-07-01 path=realtime role=training_label series=GDP_ADV period=2020-01-01 selected_vintage=2020-12-01T13:00:00-05:00 permitted_cutoff=2020-08-15T12:00:00-04:00: expected vintage 2020-05-15T13:00:00-04:00"
+      ]
+    },
+    {
+      "category": "unavailable_training_label",
+      "detected": true,
+      "errors": [
+        "forecast=2020-04-01 path=revised role=training_label series=GDP_ADV period=2020-01-01 selected_vintage=2020-05-15T13:00:00-04:00 permitted_cutoff=2020-05-15T12:00:00-04:00: expected vintage None"
+      ]
+    },
+    {
+      "category": "unavailable_training_label",
+      "detected": true,
+      "errors": [
+        "forecast=2020-07-01 path=revised role=training_label series=GDP_ADV period=2020-04-01 selected_vintage=2020-08-15 permitted_cutoff=2020-08-15T12:00:00-04:00: expected vintage None"
+      ]
+    },
+    {
+      "category": "unavailable_training_label",
+      "detected": true,
+      "errors": [
+        "forecast=2020-07-01 path=revised role=training_label series=GDP_ADV period=2020-01-01 selected_vintage=2020-12-01T13:00:00-05:00 permitted_cutoff=2020-08-15T12:00:00-04:00: expected vintage 2020-05-15T13:00:00-04:00"
+      ]
+    },
+    {
+      "category": "invalid_revised_input",
+      "detected": true,
+      "errors": [
+        "forecast=2020-04-01 path=revised role=feature series=EMP period=2020-01-01 selected_vintage=2021-02-01 permitted_cutoff=2021-01-01T12:00:00-05:00: expected vintage 2020-12-01T13:00:00-05:00"
+      ]
+    },
+    {
+      "category": "invalid_revised_input",
+      "detected": true,
+      "errors": [
+        "forecast=2020-04-01 path=revised role=feature series=EMP period=2020-02-01 selected_vintage=2021-02-01 permitted_cutoff=2021-01-01T12:00:00-05:00: expected vintage 2020-12-01T13:00:00-05:00"
+      ]
+    },
+    {
+      "category": "invalid_revised_input",
+      "detected": true,
+      "errors": [
+        "forecast=2020-04-01 path=revised role=feature series=EMP period=2020-03-01 selected_vintage=2021-02-01 permitted_cutoff=2021-01-01T12:00:00-05:00: expected vintage 2020-12-01T13:00:00-05:00"
+      ]
+    },
+    {
+      "category": "invalid_revised_input",
+      "detected": true,
+      "errors": [
+        "forecast=2020-07-01 path=revised role=feature series=EMP period=2020-01-01 selected_vintage=2020-05-15 permitted_cutoff=2021-01-01T12:00:00-05:00: expected vintage 2020-12-01T13:00:00-05:00"
+      ]
+    },
+    {
+      "category": "invalid_revised_input",
+      "detected": true,
+      "errors": [
+        "forecast=2020-07-01 path=revised role=feature series=EMP period=2020-09-01 selected_vintage=2020-12-01T13:00:00-05:00 permitted_cutoff=2021-01-01T12:00:00-05:00: expected vintage None"
+      ]
+    },
+    {
+      "category": "invalid_revised_input",
+      "detected": true,
+      "errors": [
+        "forecast=2020-04-01 path=revised role=feature series=RATE period=2020-06-01 selected_vintage=2020-12-01T13:00:00-05:00 permitted_cutoff=2021-01-01T12:00:00-05:00: expected vintage None"
+      ]
+    }
+  ]
+}
