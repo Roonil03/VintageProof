@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "public_design": "public-design.json",
+  "timezone": "America/New_York",
+  "cutoff_day": 15,
+  "cutoff_hour": 12,
+  "cutoff_months": [1, 2, 3],
+  "attribution_month": 3,
+  "arms": ["realtime_realtime", "revised_realtime", "realtime_revised", "revised_revised"],
+  "training_effect": "revised_realtime minus realtime_realtime",
+  "forecast_input_effect": "realtime_revised minus realtime_realtime",
+  "interaction": "revised_revised minus revised_realtime minus realtime_revised plus realtime_realtime",
+  "outcomes": ["prediction", "absolute_error"],
+  "bootstrap": {"draws": 2000, "block_quarters": 4, "seed": 81637, "confidence": 0.95},
+  "cutoff_baseline": "Compare month one with noon on day 15 of the preceding month, using the same lookup periods. Compare months two and three with the preceding cutoff.",
+  "missing_forecast": "Record the reason and exclude that forecast from that model's MAE and RMSE. Report the number scored.",
+  "release_group_attribution": false
+}
