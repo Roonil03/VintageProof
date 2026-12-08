@@ -109,6 +109,51 @@ class AuditTests(unittest.TestCase):
         for field in ("absolute_loss_difference_pp", "mae_pp", "rmse_pp", "mse_difference_pp2"):
             self.assertTrue(any(field in error for error in errors))
 
+    def test_null_intervals_when_holdout_does_not_exceed_bootstrap_block(self):
+        scores = self.fixture["scores"]["models"]["ar"]
+        intervals = scores["intervals"]
+        for block_quarters in (2, 4):
+            with self.subTest(block_quarters=block_quarters):
+                self.fixture["config"]["bootstrap"] = {"block_quarters": block_quarters}
+                scores["intervals"] = None
+                write_bundle(self.path, self.fixture)
+                self.assertEqual(verify(self.path), [])
+
+                scores["intervals"] = intervals
+                write_bundle(self.path, self.fixture)
+                errors = verify(self.path)
+                self.assertEqual(len(errors), 1)
+                self.assertIn("intervals must be null", errors[0])
+
+    def test_intervals_must_have_ordered_finite_endpoints_for_each_paired_metric(self):
+        self.fixture["config"]["bootstrap"] = {"block_quarters": 1}
+        scores = self.fixture["scores"]["models"]["ar"]
+        intervals = scores["intervals"]
+        write_bundle(self.path, self.fixture)
+        self.assertEqual(verify(self.path), [])
+
+        for invalid, error in (
+            (None, "expected an object"),
+            ([], "expected an object"),
+            ({**intervals, "mae_difference_pp": [1, -1]}, "invalid interval for mae_difference_pp"),
+            ({**intervals, "rmse_difference_pp": [0, "inf"]}, "invalid interval for rmse_difference_pp"),
+            ({key: value for key, value in intervals.items() if key != "mse_difference_pp2"},
+             "invalid interval for mse_difference_pp2"),
+        ):
+            with self.subTest(invalid=invalid):
+                scores["intervals"] = invalid
+                write_bundle(self.path, self.fixture)
+                errors = verify(self.path)
+                self.assertEqual(len(errors), 1)
+                self.assertIn(error, errors[0])
+
+    def test_bootstrap_block_length_must_be_a_positive_integer(self):
+        for bootstrap in (None, {}, {"block_quarters": 0}, {"block_quarters": True}, {"block_quarters": 1.5}):
+            with self.subTest(bootstrap=bootstrap):
+                self.fixture["config"]["bootstrap"] = bootstrap
+                write_bundle(self.path, self.fixture)
+                self.assertEqual(verify(self.path), ["config.json bootstrap.block_quarters must be a positive integer"])
+
 
 if __name__ == "__main__":
     unittest.main()

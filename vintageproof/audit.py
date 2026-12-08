@@ -196,7 +196,7 @@ def _losses(errors):
     return absolute, squared
 
 
-def _score_errors(scores, model, forecasts, labels, predictions):
+def _score_errors(scores, model, forecasts, labels, predictions, *, intervals_required):
     context = f"scores.json model {model}"
     quarters = scores["per_quarter"]
     if Counter(row["forecast"] for row in quarters) != Counter(forecasts.keys()):
@@ -234,8 +234,16 @@ def _score_errors(scores, model, forecasts, labels, predictions):
         "mse_difference_pp2": revised_mse - rt_mse,
     }
     yield from _metric_errors(scores["paired"], paired, f"{context} paired")
+    intervals = scores["intervals"]
+    if not intervals_required:
+        if intervals is not None:
+            yield f"{context}: intervals must be null when the holdout does not exceed the bootstrap block length"
+        return
+    if not isinstance(intervals, dict):
+        yield f"{context}: expected an object with paired confidence intervals"
+        return
     for key in paired:
-        interval = scores["intervals"].get(key)
+        interval = intervals.get(key)
         if not isinstance(interval, list) or len(interval) != 2 or not all(map(_finite, interval)) or interval[0] > interval[1]:
             yield f"{context}: invalid interval for {key}"
 
@@ -287,10 +295,21 @@ def _result_errors(index, bundle):
         yield "scores.json quarters must match the number of configured forecasts"
     if set(scores) != set(models):
         yield "scores.json must cover the configured models"
+    intervals_required = True
+    if "bootstrap" in config:
+        bootstrap = config["bootstrap"]
+        block_quarters = bootstrap.get("block_quarters") if isinstance(bootstrap, dict) else None
+        if type(block_quarters) is not int or block_quarters < 1:
+            yield "config.json bootstrap.block_quarters must be a positive integer"
+            return
+        intervals_required = len(forecasts) > block_quarters
     if set(label_values) == set(forecasts) and set(prediction_values) == set(expected):
         for model in sorted(set(scores) & set(models)):
             try:
-                yield from _score_errors(scores[model], model, forecasts, label_values, prediction_values)
+                yield from _score_errors(
+                    scores[model], model, forecasts, label_values, prediction_values,
+                    intervals_required=intervals_required,
+                )
             except (AttributeError, KeyError, TypeError, ValueError, OverflowError) as exc:
                 yield f"scores.json model {model}: {exc}"
 
