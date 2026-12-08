@@ -1,0 +1,72 @@
+{
+  "features": [
+    {
+      "series_id": "EMPLOY",
+      "transform": "pct_change",
+      "name": "Nonfarm payroll employment",
+      "agency": "BLS"
+    },
+    {
+      "series_id": "IPT",
+      "transform": "pct_change",
+      "name": "Total industrial production",
+      "agency": "Federal Reserve Board"
+    },
+    {
+      "series_id": "PCPI",
+      "transform": "pct_change",
+      "name": "Headline CPI, seasonally adjusted",
+      "agency": "BLS"
+    },
+    {
+      "series_id": "HSTARTS",
+      "transform": "pct_change",
+      "name": "Private housing starts",
+      "agency": "Census Bureau"
+    },
+    {
+      "series_id": "RCONM",
+      "transform": "pct_change",
+      "name": "Real personal consumption expenditures",
+      "agency": "BEA"
+    },
+    {
+      "series_id": "CUT",
+      "transform": "level",
+      "name": "Total capacity utilization",
+      "agency": "Federal Reserve Board"
+    }
+  ],
+  "skipped": [
+    {
+      "series_id": "H",
+      "reason": "Aggregate hours overlap the payroll labor-market signal. Use payrolls as the single labor feature."
+    },
+    {
+      "series_id": "IPM",
+      "reason": "Manufacturing is a subset of total industrial production."
+    },
+    {
+      "series_id": "PCPIX",
+      "reason": "Core CPI overlaps headline CPI. Use one price index."
+    },
+    {
+      "series_id": "RCONSM",
+      "reason": "Real services consumption is a component of total real consumption."
+    },
+    {
+      "series_id": "RUC",
+      "reason": "Monthly observations are supplied with quarterly vintages in RTDSM. Require monthly vintage cadence."
+    },
+    {
+      "series_id": "M1",
+      "reason": "Monthly observations are supplied with quarterly vintages in RTDSM. Require monthly vintage cadence."
+    }
+  ],
+  "target_series": "GDP_ADV",
+  "training_start": "2002Q1",
+  "holdout_start": "2014Q1",
+  "holdout_end": "2019Q4",
+  "cutoff_month": 3,
+  "cutoff_day": 15
+}

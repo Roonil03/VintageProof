@@ -1,0 +1,55 @@
+{
+  "files": {
+    "employMvMd.xlsx": {
+      "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/real-time-data/data-files/xlsx/employMvMd.xlsx",
+      "retrieved_at": "2026-12-08T09:31:28.853857+00:00",
+      "sha256": "2c12e798f5665982d7eccdb180aee3d73b77f95e1d4c642abc542ea35898b519",
+      "bytes": 2244441
+    },
+    "iptMvMd.xlsx": {
+      "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/real-time-data/data-files/xlsx/iptMvMd.xlsx",
+      "retrieved_at": "2026-12-08T09:31:29.699911+00:00",
+      "sha256": "8bb59c9c1632fe78f2c6910abe38295adba288ae6f7e0f074189c3da8996eaa4",
+      "bytes": 2875448
+    },
+    "pcpiMvMd.xlsx": {
+      "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/real-time-data/data-files/xlsx/pcpiMvMd.xlsx",
+      "retrieved_at": "2026-12-08T09:31:30.322463+00:00",
+      "sha256": "fb53489950fd362a4f23174d3ccd338c29552cf31f978608ed81997656032f79",
+      "bytes": 832752
+    },
+    "hstartsMvMd.xlsx": {
+      "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/real-time-data/data-files/xlsx/hstartsMvMd.xlsx",
+      "retrieved_at": "2026-12-08T09:31:30.923311+00:00",
+      "sha256": "310607fa94db44d6ce7b59fe10f75cdd741f45401cdf2c3e9b222f0601d30267",
+      "bytes": 1767373
+    },
+    "rconmMvMd.xlsx": {
+      "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/real-time-data/data-files/xlsx/rconmMvMd.xlsx",
+      "retrieved_at": "2026-12-08T09:31:31.435776+00:00",
+      "sha256": "14f054f680ac1a3cb3d74fa43d8b78fe774b25de39614ee74b4b5fe881366f7a",
+      "bytes": 857980
+    },
+    "cutMvMd.xlsx": {
+      "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/real-time-data/data-files/xlsx/cutMvMd.xlsx",
+      "retrieved_at": "2026-12-08T09:31:32.106871+00:00",
+      "sha256": "85886e7f21378a771ce544c2d71a0b808db6d4c25d7aa2701c101b0c1e995a3e",
+      "bytes": 1365691
+    },
+    "routput_first_second_third.xlsx": {
+      "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/real-time-data/data-files/xlsx/routput_first_second_third.xlsx",
+      "retrieved_at": "2026-12-08T09:31:32.562471+00:00",
+      "sha256": "0e93ba6e1d72960bfbe58392f457e6612a06546069527b60838ee31639cf4c92",
+      "bytes": 16469
+    },
+    "gdp-gdi-vintage-history.xlsx": {
+      "url": "https://apps.bea.gov/national/xls/gdp-gdi-vintage-history.xlsx",
+      "retrieved_at": "2026-12-08T09:31:34.005147+00:00",
+      "sha256": "2f3c79acb66771581d8a428cf4e8fe9225d12f0942bceeac7c1f219c1bb7a858",
+      "bytes": 77221
+    }
+  },
+  "revised_cutoff": "2026-12-08T09:31:34.005147+00:00",
+  "revised_snapshot_month": "2026-11",
+  "panel_sha256": "d33f616f4f887680e0c8caea9cb1964c3ce2852d8b1da84968316be8692761ad"
+}
