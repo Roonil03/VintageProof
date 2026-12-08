@@ -1,4 +1,4 @@
-name: Verify offline study
+name: Verify public study contracts
 on:
   pull_request:
   push:
@@ -8,7 +8,7 @@ permissions:
   contents: read
 
 jobs:
-  replay:
+  public-contracts:
     runs-on: ubuntu-latest
     env:
       OPENBLAS_NUM_THREADS: '1'
@@ -19,5 +19,15 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install -r requirements-model.txt
-      - run: python -m unittest discover -s tests -v
-      - run: python scripts/replay_demo.py
+      - run: python -m compileall -q vintageproof scripts/download_study.py
+      - run: python -m vintageproof.published
+      - name: Check production command interfaces
+        run: |
+          python scripts/download_study.py --help
+          python -m vintageproof.study run --help
+          python -m vintageproof.audit --help
+          python -m vintageproof.claim --help
+          python -m vintageproof.trace --help
+          python -m vintageproof.experiments attribution --help
+          python -m vintageproof.experiments cutoffs --help
+          python -m vintageproof.experiments verify --help

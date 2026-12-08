@@ -1,13 +1,10 @@
 # Paired GDP nowcast
 
-Install the study’s pinned Python dependencies once. The demo itself needs no network connection or credentials.
+Install the study’s pinned Python dependencies once. Build the study inputs using the [public-data workflow](public-data.md), or provide your own panel.
 
 ```sh
 python -m pip install -r requirements-model.txt
-python -m vintageproof.study demo --output demo-bundle
 ```
-
-The synthetic generator is included in this repository. Its panel is redistributable under the repository license. It contains first releases, delayed publications and revisions across the same 24 evaluation quarters as the public-data design. Synthetic results validate the workflow and stand on their own as a seeded simulation.
 
 ## Run a different panel
 

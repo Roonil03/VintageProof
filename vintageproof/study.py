@@ -180,7 +180,8 @@ class Snapshot:
         }
 
 
-def _regress(labels: pd.Series, inputs: pd.DataFrame, model: str) -> tuple[float, dict]:
+def _fit_regression(labels: pd.Series, inputs: pd.DataFrame, model: str) -> tuple[np.ndarray, dict]:
+    """Fit the complete historical OLS design for reuse across evaluation inputs."""
     history = pd.concat([labels.rename("outcome"), inputs], axis=1).iloc[:-1].dropna()
     current = inputs.iloc[-1].to_numpy(dtype=float)
     if np.isnan(current).any() or len(history) <= len(current) + 1:
@@ -189,7 +190,13 @@ def _regress(labels: pd.Series, inputs: pd.DataFrame, model: str) -> tuple[float
     coefficients, _, rank, _ = np.linalg.lstsq(design, history["outcome"], rcond=None)
     if rank < design.shape[1]:
         raise ValueError(f"Rank-deficient {model} design at {labels.index[-1]}")
-    return float(coefficients @ np.r_[1, current]), {"training_rows": len(history)}
+    return coefficients, {"training_rows": len(history)}
+
+
+def _regress(labels: pd.Series, inputs: pd.DataFrame, model: str) -> tuple[float, dict]:
+    coefficients, diagnostics = _fit_regression(labels, inputs, model)
+    current = inputs.iloc[-1].to_numpy(dtype=float)
+    return float(coefficients @ np.r_[1, current]), diagnostics
 
 
 def bridge_inputs(labels: pd.Series, monthly: pd.DataFrame) -> pd.DataFrame:
@@ -314,7 +321,7 @@ def run(observations: list[dict], config: dict, output: Path) -> dict:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     subcommands = parser.add_subparsers(dest="command", required=True)
-    demo = subcommands.add_parser("demo", help="generate and fit the deterministic synthetic panel")
+    demo = subcommands.add_parser("demo", help="run a locally retained synthetic fixture, if installed")
     demo.add_argument("--output", type=Path, default=Path("demo-bundle"))
     study = subcommands.add_parser("run", help="fit a supplied observations JSON and study config")
     study.add_argument("--panel", type=Path, required=True)
@@ -322,7 +329,12 @@ def main() -> None:
     study.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     if args.command == "demo":
-        from .study_fixture import demo_panel
+        try:
+            from .study_fixture import demo_panel
+        except ModuleNotFoundError as error:
+            if error.name != f"{__package__}.study_fixture":
+                raise
+            parser.exit(1, "The synthetic fixture is local-only. Use 'run --panel PANEL --config CONFIG --output NEW_OUTPUT' with your source data.\n")
 
         observations, config = demo_panel()
     else:

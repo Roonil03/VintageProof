@@ -33,8 +33,8 @@ def _kalman_update(
     )
 
 
-def forecast_factor(labels: pd.Series, monthly: pd.DataFrame) -> tuple[float, dict]:
-    """Fit through the previous quarter, then filter through the forecast quarter end."""
+def fit_factor(labels: pd.Series, monthly: pd.DataFrame) -> dict:
+    """Estimate parameters and preprocessing from pre-forecast-quarter inputs only."""
     forecast = labels.index[-1]
     history = monthly.loc[:forecast.asfreq("M", "start") - 1]
     scale = history.std()
@@ -83,6 +83,37 @@ def forecast_factor(labels: pd.Series, monthly: pd.DataFrame) -> tuple[float, di
     gdp_variance = max(float(np.mean((np.asarray(outcomes) - design @ coefficients) ** 2)),
                        variance_floor)
 
+    return {
+        "mean": history.mean(), "scale": scale, "phi": phi,
+        "factor_variance": factor_variance, "intercept": intercept,
+        "gdp_loading": gdp_loading, "gdp_variance": gdp_variance,
+        "month_loading": month_loading, "month_variance": month_variance,
+        "released_gdp": released_gdp, "index": monthly.index,
+        "columns": monthly.columns,
+        "diagnostics": {"training_rows": len(outcomes),
+                        "training_months": len(history), "factor_ar": phi},
+    }
+
+
+def filter_factor(fitted: dict, monthly: pd.DataFrame) -> tuple[float, dict]:
+    """Replay an evaluation history with fixed training moments and parameters.
+
+    All evaluation-arm months, including history before the forecast quarter,
+    determine the filtered state. GDP measurements remain the released training
+    labels saved during fitting; no target-quarter GDP enters the filter.
+    """
+    if not monthly.index.equals(fitted["index"]) or not monthly.columns.equals(fitted["columns"]):
+        raise ValueError("Factor evaluation inputs must match fitted dates and columns")
+    inputs = (monthly - fitted["mean"]) / fitted["scale"]
+    phi = fitted["phi"]
+    factor_variance = fitted["factor_variance"]
+    intercept = fitted["intercept"]
+    gdp_loading = fitted["gdp_loading"]
+    gdp_variance = fitted["gdp_variance"]
+    month_loading = fitted["month_loading"]
+    month_variance = fitted["month_variance"]
+    released_gdp = fitted["released_gdp"]
+    state_size = len(gdp_loading)
     transition = np.eye(state_size, k=-1)
     transition[0, 0] = phi
     process = np.zeros((state_size, state_size))
@@ -104,8 +135,9 @@ def forecast_factor(labels: pd.Series, monthly: pd.DataFrame) -> tuple[float, di
             state, covariance = _kalman_update(
                 state, covariance, gdp_by_month[month] - intercept, gdp_loading, gdp_variance
             )
-    return float(intercept + gdp_loading @ state), {
-        "training_rows": len(outcomes),
-        "training_months": len(history),
-        "factor_ar": phi,
-    }
+    return float(intercept + gdp_loading @ state), dict(fitted["diagnostics"])
+
+
+def forecast_factor(labels: pd.Series, monthly: pd.DataFrame) -> tuple[float, dict]:
+    """Fit through the previous quarter, then filter through the forecast quarter end."""
+    return filter_factor(fit_factor(labels, monthly), monthly)
